@@ -269,6 +269,10 @@
       transition: transform .18s ease, border-color .18s ease;
     }
     .feat:hover { transform: translateY(-4px); border-color: var(--line-2); }
+    a.feat { display: block; color: inherit; text-decoration: none; }
+    .feat-wide { grid-column: 1 / -1; }
+    .feat-wide p { max-width: 720px; }
+    .feat-new { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; padding: 2px 7px; border-radius: 99px; background: #ff9500; color: #111; vertical-align: 3px; margin-left: 4px; }
     .feat::after {
       content: ''; position: absolute; inset: auto -40px -60px auto; width: 160px; height: 160px; border-radius: 50%;
       background: radial-gradient(circle, var(--fc, var(--accent)), transparent 70%); opacity: .12;
@@ -556,7 +560,7 @@
       .nav-links .btn { padding: 8px 10px; }
     }
 
-    /* ── 모드 고르기: 스튜디오 / 응애모드 ── */
+    /* ── 모드 고르기: 스튜디오 / 쉬운모드 ── */
     .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .mode { position: relative; overflow: hidden; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line); background: var(--card); }
     .mode h3 { font-family: var(--font-display); font-size: 24px; display: flex; align-items: center; gap: 10px; }
@@ -569,7 +573,8 @@
     .mode.baby p { color: rgba(60,60,67,.72); }
     .mode.baby li { background: rgba(255,255,255,.75); border-color: rgba(60,60,67,.12); color: #1c1c1e; }
     .mode.baby .mode-tag { color: #ff2d77; }
-    .mode.baby .bb-emoji { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 24px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+    .mode.baby .bb-emoji { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(135deg, #ff6fa5, #ff9500); color: #fff; box-shadow: 0 4px 14px rgba(255,111,165,.3); }
+    .mode.baby .bb-emoji .i { width: 24px; height: 24px; }
     .btn-baby { background: #007aff; color: #fff; border-color: #007aff; border-radius: 999px; }
     .btn-baby:hover { background: #0a84ff; border-color: #0a84ff; color: #fff; }
     .btn-baby-ghost { background: rgba(255,255,255,.8); color: #007aff; border-color: rgba(0,122,255,.25); border-radius: 999px; }
@@ -597,7 +602,7 @@
         <a href="#songs" class="nav-link hide-sm">내 곡</a>
         <a href="#modes" class="nav-link hide-sm">모드</a>
         <a href="#install" class="nav-link hide-sm">설치</a>
-        <a href="./baby/index.html" class="btn btn-babynav" title="응애모드 — 칸을 톡톡 눌러 쉽게 작곡해요" aria-label="응애모드">🍼<span class="bbTx">&nbsp;응애모드</span></a>
+        <a href="./baby/index.html" class="btn btn-babynav" title="쉬운모드 — 칸을 톡톡 눌러 쉽게 작곡해요" aria-label="쉬운모드"><span data-icon="easy"></span><span class="bbTx">쉬운모드</span></a>
         <button class="btn btn-icon" id="homeFs" type="button" title="전체화면" aria-label="전체화면"></button>
         <a href="#" class="btn hide-sm" data-go="mypage"><span data-icon="user"></span>마이페이지</a>
         <a href="#" class="btn btn-primary hide-sm" data-go="new"><span data-icon="plus"></span>새 곡</a>
@@ -620,7 +625,7 @@
         <div class="hero-actions">
           <a href="#" class="btn btn-primary btn-lg" data-go="new"><span data-icon="mic"></span>지금 작곡 시작</a>
           <a href="#" class="btn btn-lg" data-go="mypage"><span data-icon="folder"></span>마이페이지</a>
-          <a href="#modes" class="btn btn-lg">🍼 쉬운 응애모드</a>
+          <a href="#modes" class="btn btn-lg"><span data-icon="easy"></span>쉬운모드</a>
         </div>
       </div>
 
@@ -672,13 +677,13 @@
         </div>
         <div class="mode baby">
           <div class="dots-art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <span class="mode-tag">BABY · 응애모드</span>
-          <h3><span class="bb-emoji">🍼</span>응애모드</h3>
+          <span class="mode-tag">EASY · 쉬운모드</span>
+          <h3><span class="bb-emoji" data-icon="easy"></span>쉬운모드</h3>
           <p>칸을 톡톡 누르면 노래가 돼요. 기능은 꼭 필요한 것만 남겨서 아주 가볍고, 초등학생도 설명 없이 바로 작곡할 수 있어요. 휴대폰에서도 편해요.</p>
           <ul><li>톡톡 눌러 작곡</li><li>북 소리</li><li>무한 반복</li><li>아주 가벼움</li></ul>
           <div class="mode-acts">
-            <a href="./baby/index.html?new=1" class="btn btn-baby">응애모드 시작</a>
-            <a href="./baby/index.html?install=1" class="btn btn-baby-ghost">응애모드만 설치</a>
+            <a href="./baby/index.html?new=1" class="btn btn-baby">쉬운모드 시작</a>
+            <a href="./baby/index.html?install=1" class="btn btn-baby-ghost">쉬운모드만 설치</a>
           </div>
         </div>
       </div>
@@ -717,6 +722,12 @@
           <p>오케스트라부터 16비트 칩튠, 중세 악기까지. 파형과 엔벨로프를 보면서 소리를 다듬어요.</p>
           <div class="tagline"><span>트랙 폴더</span><span>MIDI 내보내기</span></div>
         </div>
+        <a class="feat feat-wide" href="./scan.html" style="--fc: #ff9500">
+          <div class="feat-ic"><span data-icon="scan"></span></div>
+          <h3>피아노 악보 스캔 → MIDI <span class="feat-new">NEW</span></h3>
+          <p>종이 악보를 사진으로 찍거나 스캔한 이미지를 넣으면 음표를 읽어 MIDI로 바꿔 줘요. 틀린 음은 화면에서 바로 고치고, 스튜디오에서 이어서 다듬어요.</p>
+          <div class="tagline"><span>사진 · 스캔 이미지</span><span>높은음 · 낮은음자리표</span><span>MIDI 저장</span></div>
+        </a>
       </div>
     </section>
 
@@ -793,8 +804,8 @@
           <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>새 버전이 나오면 알림이 뜨고, 누르면 바로 업데이트돼요</li>
         </ul>
         <div class="tsi-note" style="margin-bottom:14px">
-          <span style="font-size:22px;line-height:1">🍼</span>
-          <div><b>가벼운 응애모드만 따로 설치할 수도 있어요.</b> 어린이용 기기나 저사양 휴대폰이라면 <a href="./baby/index.html?install=1" style="color:var(--accent);font-weight:700">응애모드 설치 →</a></div>
+          <span data-icon="easy" style="display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(135deg,#ff6fa5,#ff9500);color:#fff"></span>
+          <div><b>가벼운 쉬운모드만 따로 설치할 수도 있어요.</b> 어린이용 기기나 저사양 휴대폰이라면 <a href="./baby/index.html?install=1" style="color:var(--accent);font-weight:700">쉬운모드 설치 →</a></div>
         </div>
         <div class="tsi-grid two">
           <div class="tsi-card" data-os="android">
@@ -824,7 +835,7 @@
   <footer>
     <div class="footer-inner">
       <span><b>Thaniya-SoundLab</b>&nbsp; 웹 작곡 스튜디오 · 개발 <a class="footer-link" href="https://thaniya.co.kr/" target="_blank" rel="noopener noreferrer">Thaniya Project ↗</a></span>
-      <span>Made with ♥ and a lot of little notes</span>
+      <span>Made with <svg viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:-1px;fill:currentColor" aria-label="love"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg> and a lot of little notes</span>
     </div>
   </footer>
 
@@ -848,7 +859,7 @@
 <script>
 /* 스크립트 로더: app.js 든 app.js.txt 든 있는 이름으로 불러오고, 서버가 .txt 를 text/plain(+nosniff)으로 막아도 내용을 읽어서 직접 실행함 */
 (function () {
-  var V = '?v=20261126r', list = [['js/fullscreen.js', 'js/fullscreen.js.txt']];
+  var V = '?v=20261203a', list = [['js/fullscreen.js', 'js/fullscreen.js.txt']];
   function run(t, src) { var s = document.createElement('script'); s.text = t + '\n//# sourceURL=' + src; document.body.appendChild(s); }
   function one(names, ok, bad) {
     if (!names.length) return bad();
@@ -896,6 +907,8 @@ const ICON = {
   note1: '<path d="M10 17.5V4l7 3"/><circle cx="7" cy="17.5" r="3" fill="currentColor"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   layers: '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/>',
+  easy: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  scan: '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M7 9h10M7 11.5h10M7 14h10"/><circle cx="10" cy="14" r="1.4" fill="currentColor"/><path d="M11.4 14V9.5"/>',
 };
 const svg = n => `<svg class="i" viewBox="0 0 24 24">${ICON[n] || ICON.note}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(e => e.innerHTML = svg(e.dataset.icon));

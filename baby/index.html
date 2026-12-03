@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <script src="../js/loader.js" data-theme="light"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>응애모드 — Thaniya-SoundLab</title>
+<title>쉬운모드 — Thaniya-SoundLab</title>
 <link rel="icon" href="../Asset/icon.png" type="image/png">
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="응애모드">
+<meta name="apple-mobile-web-app-title" content="쉬운모드">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="../install/icons/apple-touch-icon.png">
 <style>
-/* ───────── 응애모드: iOS 느낌의 아주 단순한 작곡 화면 ───────── */
+/* ───────── 쉬운모드: iOS 느낌의 아주 단순한 작곡 화면 ───────── */
 :root{
   --bg:#f2f2f7; --card:#ffffff; --card2:#f7f7fa; --line:rgba(60,60,67,.12); --line2:rgba(60,60,67,.2);
   --text:#1c1c1e; --sub:rgba(60,60,67,.6); --blue:#007aff; --red:#ff3b30; --green:#34c759;
@@ -65,7 +65,9 @@ canvas{display:block;touch-action:none}
 .play .i{width:28px;height:28px}
 .play.on{background:var(--red);box-shadow:0 6px 16px rgba(255,59,48,.35)}
 .tool{min-width:62px;height:52px;padding:0 6px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--sub);background:transparent;transition:background .15s,color .15s}
-.tool .em{font-size:21px;line-height:1}
+.tool .em{line-height:0;color:var(--text)}
+.tool .em .i{width:24px;height:24px}
+.tool.on .em{color:var(--blue)}
 .tool .i{color:var(--text)}
 .tool:active{background:var(--line)}
 .tool.on{color:var(--blue)}
@@ -97,6 +99,7 @@ button.row:active{background:var(--line)}
 .row .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .val{color:var(--sub);font-size:15px}
 .row .ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:16px;flex:none}
+.row .ico .i{width:18px;height:18px;stroke:#fff}
 .row.blue{color:var(--blue)} .row.red{color:var(--red)}
 .row .chev{color:var(--sub);opacity:.6}
 .seg{display:flex;background:var(--line);border-radius:9px;padding:2px;gap:2px}
@@ -108,7 +111,8 @@ button.row:active{background:var(--line)}
 .step span{width:.5px;height:18px;background:var(--line2)}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .chip{background:var(--card);border-radius:14px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;border:2px solid transparent}
-.chip .em{font-size:28px;line-height:1}
+.chip .em{line-height:0}
+.chip .em .i{width:30px;height:30px}
 .chip.on{border-color:var(--blue);color:var(--blue)}
 .chip:active{transform:scale(.96)}
 .input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--text);background:transparent;border:0;outline:none;text-align:right}
@@ -146,7 +150,7 @@ button.row:active{background:var(--line)}
 
 <header class="top">
   <a class="round" href="../mypage.html" id="backBtn" title="스튜디오 모드로" aria-label="스튜디오 모드로"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
-  <div class="ttl"><small>응애모드 🍼</small><h1 id="title" title="눌러서 이름 바꾸기">새 노래</h1></div>
+  <div class="ttl"><small>쉬운모드</small><h1 id="title" title="눌러서 이름 바꾸기">새 노래</h1></div>
   <button class="pillBtn" id="saveBtn" title="내 노래에 저장"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 20h14"/></svg>저장</button>
   <button class="round" id="moreBtn" title="더보기" aria-label="더보기"><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></button>
 </header>
@@ -154,18 +158,18 @@ button.row:active{background:var(--line)}
 <main class="stage">
   <div class="board">
     <div class="scroll fit" id="scroll"><div class="gridWrap" id="wrap"><canvas id="cv"></canvas></div></div>
-    <div class="hint" id="hint">칸을 톡톡 눌러 보세요 🎵<br><small style="font-weight:500;opacity:.8">아래 줄은 북 소리예요</small></div>
+    <div class="hint" id="hint">칸을 톡톡 눌러 보세요<br><small style="font-weight:500;opacity:.8">아래 줄은 북 소리예요</small></div>
   </div>
 </main>
 
 <nav class="dock">
   <div class="dGrp">
     <button class="tool" id="undoBtn" title="되돌리기"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>되돌리기</button>
-    <button class="tool" id="instBtn" title="악기 바꾸기"><span class="em" id="instEm">🎹</span><span id="instTx">피아노</span></button>
+    <button class="tool" id="instBtn" title="악기 바꾸기"><span class="em" id="instEm"></span><span id="instTx">피아노</span></button>
   </div>
   <button class="play" id="playBtn" aria-label="재생"><svg class="i" viewBox="0 0 24 24" id="playIc"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></button>
   <div class="dGrp">
-    <button class="tool" id="drumBtn" title="북 소리 바꾸기"><span class="em" id="drumEm">🥁</span><span id="drumTx">드럼</span></button>
+    <button class="tool" id="drumBtn" title="북 소리 바꾸기"><span class="em" id="drumEm"></span><span id="drumTx">드럼</span></button>
     <button class="tool on" id="loopBtn" title="무한 반복"><svg class="i" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>반복</button>
   </div>
   <div class="vsep"></div>
@@ -190,16 +194,16 @@ button.row:active{background:var(--line)}
   <div class="chips" id="drumChips"></div>
   <div class="sec">내 노래</div>
   <div class="list">
-    <button class="row" id="worksOpen"><span class="ico" style="background:#ff9500">📁</span><span class="lbl">저장한 노래 보기</span><span class="val" id="worksCnt"></span><span class="chev">›</span></button>
-    <button class="row" id="newBtn"><span class="ico" style="background:#34c759">＋</span><span class="lbl">새 노래</span></button>
-    <button class="row" id="midiBtn"><span class="ico" style="background:#5856d6">♫</span><span class="lbl">MIDI 파일로 내보내기</span></button>
-    <button class="row red" id="clearBtn"><span class="ico" style="background:#ff3b30">✕</span><span class="lbl">모두 지우기</span></button>
+    <button class="row" id="worksOpen"><span class="ico" style="background:#ff9500" data-ic="folder"></span><span class="lbl">저장한 노래 보기</span><span class="val" id="worksCnt"></span><span class="chev">›</span></button>
+    <button class="row" id="newBtn"><span class="ico" style="background:#34c759" data-ic="plus"></span><span class="lbl">새 노래</span></button>
+    <button class="row" id="midiBtn"><span class="ico" style="background:#5856d6" data-ic="midi"></span><span class="lbl">MIDI 파일로 내보내기</span></button>
+    <button class="row red" id="clearBtn"><span class="ico" style="background:#ff3b30" data-ic="x"></span><span class="lbl">모두 지우기</span></button>
   </div>
   <p class="note">MIDI 파일은 스튜디오 모드 마이페이지의 「불러오기」로 열어서 이어서 다듬을 수 있어요.</p>
   <div class="sec">앱</div>
   <div class="list">
-    <button class="row" id="installBtn"><span class="ico" style="background:#007aff">⬇︎</span><span class="lbl">응애모드를 홈 화면에 설치</span><span class="chev">›</span></button>
-    <a class="row" href="../mypage.html" id="studioLink"><span class="ico" style="background:#1c1c1e">🎛</span><span class="lbl">스튜디오 모드로 전환</span><span class="chev">›</span></a>
+    <button class="row" id="installBtn"><span class="ico" style="background:#007aff" data-ic="down"></span><span class="lbl">쉬운모드를 홈 화면에 설치</span><span class="chev">›</span></button>
+    <a class="row" href="../mypage.html" id="studioLink"><span class="ico" style="background:#1c1c1e" data-ic="studio"></span><span class="lbl">스튜디오 모드로 전환</span><span class="chev">›</span></a>
   </div>
 </section>
 
@@ -213,8 +217,8 @@ button.row:active{background:var(--line)}
 <!-- 설치 안내 -->
 <section class="sheet" id="installSh" aria-label="설치">
   <div class="grab"></div>
-  <div class="shHd"><span></span><b>응애모드 설치</b><button data-close>완료</button></div>
-  <div class="list"><div class="row" style="padding:16px"><span class="ico" style="background:linear-gradient(135deg,#ff9ec4,#ffd36e 55%,#8fe3ff);width:52px;height:52px;border-radius:12px;font-size:28px">🍼</span><span class="lbl" style="white-space:normal"><b>응애모드</b><br><span style="font-size:13px;color:var(--sub)">홈 화면에서 바로 열리는 아주 가벼운 작곡 앱</span></span></div></div>
+  <div class="shHd"><span></span><b>쉬운모드 설치</b><button data-close>완료</button></div>
+  <div class="list"><div class="row" style="padding:16px"><span class="ico" style="background:linear-gradient(135deg,#ff9ec4,#ffd36e 55%,#8fe3ff);width:52px;height:52px;border-radius:12px;font-size:28px" data-ic="easy" data-w="30"></span><span class="lbl" style="white-space:normal"><b>쉬운모드</b><br><span style="font-size:13px;color:var(--sub)">홈 화면에서 바로 열리는 아주 가벼운 작곡 앱</span></span></div></div>
   <div id="installBody"></div>
 </section>
 
@@ -228,21 +232,43 @@ const LS_CUR = 'tsl-baby-cur', LS_WORKS = 'tsl-baby-works';
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 
+// 선 아이콘 (이모티콘 대신)
+const SV = (d, w) => `<svg class="i" viewBox="0 0 24 24"${w ? ` style="width:${w}px;height:${w}px"` : ''}>${d}</svg>`;
+const IC = {
+  piano: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 19v-5M12 19v-5M16 19v-5"/><path d="M6.5 5v9M10 5v9M14 5v9M17.5 5v9" stroke-width="2.6"/>',
+  marimba: '<path d="M4 6h16M5.5 10h13M7 14h10M8.5 18h7"/>',
+  synth: '<path d="M2.5 12h3V6h4v12h4V6h4v6h4"/>',
+  flute: '<path d="M3 15.5L19.5 4.5l1.5 2.2L4.5 17.7z"/><circle cx="10" cy="11.4" r=".6" fill="currentColor"/><circle cx="13" cy="9.4" r=".6" fill="currentColor"/><circle cx="16" cy="7.4" r=".6" fill="currentColor"/>',
+  kit: '<ellipse cx="12" cy="10" rx="8" ry="3"/><path d="M4 10v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M7 3l4 6M17 3l-4 6"/>',
+  elec: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+  block: '<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h10"/>',
+  conga: '<path d="M7 4h10l-1.5 16h-7z"/><ellipse cx="12" cy="4" rx="5" ry="1.2"/><path d="M8 9h8"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  midi: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  down: '<path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 20h14"/>',
+  studio: '<path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2" fill="currentColor"/><circle cx="12" cy="8" r="2" fill="currentColor"/><circle cx="18" cy="15" r="2" fill="currentColor"/>',
+  easy: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'
+};
+const ic = (k, w) => SV(IC[k] || '', w);
+document.querySelectorAll('[data-ic]').forEach(e => { e.innerHTML = ic(e.dataset.ic, +e.dataset.w || 18); });
+
 // ───────── 노래 데이터 ─────────
 // mel: { "열,줄": 1 } — 줄 0 = 맨 아래 음 · drm: { "열,0|1": 1 } — 0 = 큰북, 1 = 작은북
 const STEPS_PER_BAR = 8;   // 한 마디 = 4박 × 2칸
 const SCALES = { major: [0, 2, 4, 5, 7, 9, 11], penta: [0, 2, 4, 7, 9] };
 const INSTS = [
-  { id: 'piano', em: '🎹', name: '피아노', gm: 0 },
-  { id: 'marimba', em: '🪵', name: '마림바', gm: 12 },
-  { id: 'synth', em: '👾', name: '신스', gm: 81 },
-  { id: 'flute', em: '🪈', name: '플루트', gm: 73 }
+  { id: 'piano', em: 'piano', name: '피아노', gm: 0 },
+  { id: 'marimba', em: 'marimba', name: '마림바', gm: 12 },
+  { id: 'synth', em: 'synth', name: '신스', gm: 81 },
+  { id: 'flute', em: 'flute', name: '플루트', gm: 73 }
 ];
 const DRUMS = [
-  { id: 'kit', em: '🥁', name: '드럼' },
-  { id: 'elec', em: '🎧', name: '전자' },
-  { id: 'block', em: '🧱', name: '나무' },
-  { id: 'conga', em: '🪘', name: '콩가' }
+  { id: 'kit', em: 'kit', name: '드럼' },
+  { id: 'elec', em: 'elec', name: '전자' },
+  { id: 'block', em: 'block', name: '나무' },
+  { id: 'conga', em: 'conga', name: '콩가' }
 ];
 const blank = () => ({ name: '새 노래', bars: 4, bpm: 110, scale: 'major', oct: 4, inst: 'piano', drum: 'kit', loop: true, mel: {}, drm: {} });
 let S = Object.assign(blank(), lsGet(LS_CUR, {}));
@@ -487,7 +513,7 @@ function frame() {
   requestAnimationFrame(frame);
 }
 function play() {
-  if (!Object.keys(S.mel).length && !Object.keys(S.drm).length) { toast('먼저 칸을 톡 눌러 음을 넣어 보세요 🎵'); return; }
+  if (!Object.keys(S.mel).length && !Object.keys(S.drm).length) { toast('먼저 칸을 톡 눌러 음을 넣어 보세요'); return; }
   AC(); playing = true; nextCol = 0; nextT = ac.currentTime + 0.06; queue.length = 0;
   schedule(); timer = setInterval(schedule, 25); requestAnimationFrame(frame); setPlayUI();
 }
@@ -508,8 +534,8 @@ document.addEventListener('keydown', e => {
 const instOf = id => INSTS.find(x => x.id === id) || INSTS[0], drumOf = id => DRUMS.find(x => x.id === id) || DRUMS[0];
 function syncUI() {
   const i = instOf(S.inst), d = drumOf(S.drum);
-  $('instEm').textContent = i.em; $('instTx').textContent = i.name;
-  $('drumEm').textContent = d.em; $('drumTx').textContent = d.name;
+  $('instEm').innerHTML = ic(i.em); $('instTx').textContent = i.name;
+  $('drumEm').innerHTML = ic(d.em); $('drumTx').textContent = d.name;
   $('loopBtn').classList.toggle('on', S.loop);
   $('bpm').value = S.bpm; $('bpmTx').textContent = S.bpm;
   $('title').textContent = S.name || '새 노래'; $('nameIn').value = S.name || '';
@@ -519,12 +545,12 @@ function syncUI() {
   $('instChips').querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.v === S.inst));
   $('drumChips').querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.v === S.drum));
   $('worksCnt').textContent = lsGet(LS_WORKS, []).length + '개';
-  document.title = (S.name || '새 노래') + ' — 응애모드';
+  document.title = (S.name || '새 노래') + ' — 쉬운모드';
 }
 $('undoBtn').onclick = undo;
-$('instBtn').onclick = () => { const i = INSTS.indexOf(instOf(S.inst)); S.inst = INSTS[(i + 1) % INSTS.length].id; syncUI(); save(); tone(rowMidi(SCALES[S.scale].length), AC().currentTime + 0.01, 0.35, S.inst); toast(instOf(S.inst).em + ' ' + instOf(S.inst).name); };
-$('drumBtn').onclick = () => { const i = DRUMS.indexOf(drumOf(S.drum)); S.drum = DRUMS[(i + 1) % DRUMS.length].id; syncUI(); save(); const t = AC().currentTime + 0.01; drum(0, t); drum(1, t + 0.22); toast(drumOf(S.drum).em + ' ' + drumOf(S.drum).name); };
-$('loopBtn').onclick = () => { S.loop = !S.loop; syncUI(); save(); toast(S.loop ? '🔁 무한 반복 켜짐' : '한 번만 재생해요'); };
+$('instBtn').onclick = () => { const i = INSTS.indexOf(instOf(S.inst)); S.inst = INSTS[(i + 1) % INSTS.length].id; syncUI(); save(); tone(rowMidi(SCALES[S.scale].length), AC().currentTime + 0.01, 0.35, S.inst); toast(instOf(S.inst).name); };
+$('drumBtn').onclick = () => { const i = DRUMS.indexOf(drumOf(S.drum)); S.drum = DRUMS[(i + 1) % DRUMS.length].id; syncUI(); save(); const t = AC().currentTime + 0.01; drum(0, t); drum(1, t + 0.22); toast(drumOf(S.drum).name); };
+$('loopBtn').onclick = () => { S.loop = !S.loop; syncUI(); save(); toast(S.loop ? '무한 반복 켜짐' : '한 번만 재생해요'); };
 $('bpm').oninput = e => { S.bpm = +e.target.value; $('bpmTx').textContent = S.bpm; save(); };
 
 // ───────── 시트 ─────────
@@ -549,7 +575,7 @@ function chips(box, list, key, test) {
   box.innerHTML = '';
   list.forEach(x => {
     const b = document.createElement('button'); b.className = 'chip'; b.dataset.v = x.id;
-    b.innerHTML = `<span class="em">${x.em}</span>${x.name}`;
+    b.innerHTML = `<span class="em">${ic(x.em)}</span>${x.name}`;
     b.onclick = () => { S[key] = x.id; save(); syncUI(); test(); };
     box.appendChild(b);
   });
@@ -566,7 +592,7 @@ function saveWork(quiet) {
   const i = works.findIndex(w => w.id === S.id);
   if (i >= 0) works[i] = it; else works.unshift(it);
   if (!lsSet(LS_WORKS, works)) return toast('저장 공간이 꽉 찼어요');
-  save(); syncUI(); if (!quiet) toast('💾 「' + (S.name || '새 노래') + '」 저장했어요');
+  save(); syncUI(); if (!quiet) toast('「' + (S.name || '새 노래') + '」 저장했어요');
 }
 $('saveBtn').onclick = () => saveWork();
 const ago = t => { const s = (Date.now() - t) / 1000; return s < 60 ? '방금' : s < 3600 ? Math.floor(s / 60) + '분 전' : s < 86400 ? Math.floor(s / 3600) + '시간 전' : Math.floor(s / 86400) + '일 전'; };
@@ -576,10 +602,10 @@ function renderWorks() {
   works.forEach(w => {
     const row = document.createElement('div'); row.className = 'row';
     const n = Object.keys(w.mel || {}).length + Object.keys(w.drm || {}).length;
-    row.innerHTML = `<span class="ico" style="background:${colOf(60 + (w.name || '').length * 5)}">${instOf(w.inst).em}</span><button class="lbl" style="text-align:left;font-size:16px"></button><span class="when"></span><button class="del" aria-label="지우기" style="color:var(--red);font-size:14px;padding:6px">지우기</button>`;
+    row.innerHTML = `<span class="ico" style="background:${colOf(60 + (w.name || '').length * 5)}">${ic(instOf(w.inst).em, 18)}</span><button class="lbl" style="text-align:left;font-size:16px"></button><span class="when"></span><button class="del" aria-label="지우기" style="color:var(--red);font-size:14px;padding:6px">지우기</button>`;
     row.querySelector('.lbl').textContent = w.name || '새 노래';
     row.querySelector('.when').textContent = `${w.bars}마디 · 음 ${n}개 · ${ago(w.saved || 0)}`;
-    row.querySelector('.lbl').onclick = () => { stop(); S = Object.assign(blank(), JSON.parse(JSON.stringify(w))); undoStack.length = 0; save(); syncUI(); layout(); closeSheets(); toast('🎵 「' + (S.name || '새 노래') + '」 열었어요'); };
+    row.querySelector('.lbl').onclick = () => { stop(); S = Object.assign(blank(), JSON.parse(JSON.stringify(w))); undoStack.length = 0; save(); syncUI(); layout(); closeSheets(); toast('「' + (S.name || '새 노래') + '」 열었어요'); };
     row.querySelector('.del').onclick = () => {
       if (!confirm(`「${w.name || '새 노래'}」을(를) 지울까요?`)) return;
       lsSet(LS_WORKS, lsGet(LS_WORKS, []).filter(x => x.id !== w.id)); if (S.id === w.id) delete S.id; renderWorks(); syncUI();
@@ -593,7 +619,7 @@ $('newBtn').onclick = () => {
   if (has && !S.id && !confirm('지금 노래를 저장하지 않고 새로 시작할까요?')) return;
   if (S.id) saveWork(true);
   stop(); const keep = { inst: S.inst, drum: S.drum, bpm: S.bpm, scale: S.scale, oct: S.oct };
-  S = Object.assign(blank(), keep); undoStack.length = 0; save(); syncUI(); layout(); closeSheets(); toast('✨ 새 노래');
+  S = Object.assign(blank(), keep); undoStack.length = 0; save(); syncUI(); layout(); closeSheets(); toast('새 노래를 시작해요');
 };
 $('clearBtn').onclick = () => { if (!confirm('모든 음을 지울까요? (되돌리기로 되살릴 수 있어요)')) return; pushUndo(); S.mel = {}; S.drm = {}; save(); draw(); closeSheets(); };
 
@@ -604,7 +630,7 @@ function midiFile() {
   const u32 = n => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
   const trk = evs => { evs.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const d = []; let last = 0; for (const [t, , bytes] of evs) { d.push(...vlq(t - last), ...bytes); last = t; } d.push(0, 0xff, 0x2f, 0); return [...str('MTrk'), ...u32(d.length), ...d]; };
   const tempo = Math.round(60000000 / S.bpm);
-  const name = [...new TextEncoder().encode(S.name || '응애모드')];
+  const name = [...new TextEncoder().encode(S.name || '쉬운모드')];
   const t0 = trk([[0, 0, [0xff, 0x03, ...vlq(name.length), ...name]], [0, 0, [0xff, 0x51, 3, (tempo >> 16) & 255, (tempo >> 8) & 255, tempo & 255]], [0, 0, [0xff, 0x58, 4, 4, 2, 24, 8]]]);
   const mel = [[0, 0, [0xc0, instOf(S.inst).gm]]];
   for (const k in S.mel) { const [c, r] = k.split(',').map(Number); if (c >= colsN() || r >= rowsN()) continue; const m = rowMidi(r); mel.push([c * stepT, 1, [0x90, m, 96]], [(c + 1) * stepT - 10, 0, [0x80, m, 0]]); }
@@ -616,20 +642,20 @@ function midiFile() {
 $('midiBtn').onclick = () => {
   if (!Object.keys(S.mel).length && !Object.keys(S.drm).length) return toast('빈 노래예요');
   const url = URL.createObjectURL(new Blob([midiFile()], { type: 'audio/midi' })), a = document.createElement('a');
-  a.href = url; a.download = (S.name || '응애모드').replace(/[\\/:*?"<>|]/g, '_') + '.mid'; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000); toast('🎼 MIDI 파일을 만들었어요');
+  a.href = url; a.download = (S.name || '쉬운모드').replace(/[\\/:*?"<>|]/g, '_') + '.mid'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000); toast('MIDI 파일을 만들었어요');
 };
 
-// ───────── 설치 (홈 화면에 응애모드만 따로) ─────────
+// ───────── 설치 (홈 화면에 쉬운모드만 따로) ─────────
 const ua = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 let deferred = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
-addEventListener('appinstalled', () => { deferred = null; toast('🍼 응애모드를 설치했어요'); });
+addEventListener('appinstalled', () => { deferred = null; toast('쉬운모드를 설치했어요'); });
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {}));
 function openInstall() {
   const b = $('installBody');
-  if (standalone()) b.innerHTML = '<p class="note" style="font-size:15px">✅ 이미 설치된 응애모드에서 열려 있어요.</p>';
+  if (standalone()) b.innerHTML = '<p class="note" style="font-size:15px">이미 설치된 쉬운모드에서 열려 있어요.</p>';
   else if (deferred) {
     b.innerHTML = '<div class="list" style="margin-top:14px"><button class="row blue" id="doInstall" style="justify-content:center;font-weight:700">설치하기</button></div><p class="note">설치하면 홈 화면 아이콘으로 바로 열리고, 인터넷이 없어도 열려요.</p>';
     $('doInstall').onclick = () => { const p = deferred; deferred = null; p.prompt(); p.userChoice.then(c => { if (c.outcome === 'accepted') closeSheets(); }); };

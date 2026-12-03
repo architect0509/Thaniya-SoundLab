@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "응애모드 — Thaniya-SoundLab",
-  "short_name": "응애모드",
+  "name": "쉬운모드 — Thaniya-SoundLab",
+  "short_name": "쉬운모드",
   "description": "칸을 톡톡 누르면 노래가 되는 아주 쉬운 작곡 앱",
   "lang": "ko",
   "start_url": "./index.html?source=app",

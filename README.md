@@ -3,7 +3,8 @@
 노래하거나 연주하면 실시간으로 음표가 찍히는 웹 작곡 스튜디오예요. 설치 없이 브라우저에서 바로 쓰고, 앱(PWA)으로 설치하면 오프라인에서도 열려요.
 
 - **스튜디오 모드**: 허밍 → 음표, 피아노 롤, 반주 · 비트 자동 생성, 믹서 · 오토메이션, MIDI · WAV · 스템 내보내기
-- **응애모드**: 칸을 톡톡 눌러 작곡하는 아주 쉬운 모드 (어린이 · 휴대폰용, 따로 설치 가능)
+- **쉬운모드**: 칸을 톡톡 눌러 작곡하는 아주 쉬운 모드 (어린이 · 휴대폰용, 따로 설치 가능)
+- **악보 스캔**: 피아노 악보 사진 · 스캔 이미지 → MIDI (기기 안에서 처리, 화면에서 고치기 · 스튜디오로 보내기)
 
 현재 버전과 변경 내역은 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)에 있어요.
 
@@ -14,12 +15,15 @@ Thaniya-SoundLab/
 ├─ index.html              첫 화면 (모드 고르기 · 내 곡 · 설치)
 ├─ edit.html               편집 화면 (스튜디오 모드)
 ├─ mypage.html             마이페이지 (곡 목록 · 불러오기 · 백업)
+├─ scan.html               악보 스캔 → MIDI
 ├─ humming-composer.html   예전 주소 호환 (edit / mypage 로 넘김)
 ├─ sw.js                   서비스 워커 — 사이트 전체를 다루려면 맨 위에 있어야 해요
 │
 ├─ js/
 │  ├─ app.js               편집 화면 본체
 │  ├─ mypage.js            마이페이지
+│  ├─ score-scan-engine.js 악보 인식 엔진 (window.TSOMR — 오선 · 음표 · 박자 계산 · MIDI)
+│  ├─ score-scan.js        악보 스캔 화면 (고치기 · 미리 듣기 · 저장)
 │  ├─ guide.js             기능 가이드 (시범 영상)
 │  ├─ loader.js            공용 로딩 화면
 │  ├─ fullscreen.js        전체화면
@@ -28,14 +32,15 @@ Thaniya-SoundLab/
 │  └─ store.js             (선택) IndexedDB 저장소 — 없으면 localStorage만 써요
 ├─ css/
 │  └─ app.css              편집 화면 · 마이페이지 스타일
-├─ baby/                   응애모드 (한 파일 + 앱 설치용 manifest)
+├─ baby/                   쉬운모드 (한 파일 + 앱 설치용 manifest)
 ├─ Asset/                  로고 · 아이콘 이미지
 ├─ install/                앱 설치 · 새 버전 알림
 │  └─ update/              changelog.json · release.js · version.json …
 └─ docs/
    ├─ CHANGELOG.md         변경 내역 (깃허브용)
    ├─ CHANGELOG-v1.3.0.txt 버전별 텍스트 로그
-   └─ CHANGELOG-v1.3.1.txt
+   ├─ CHANGELOG-v1.3.1.txt
+   └─ CHANGELOG-v1.4.0.txt
 ```
 
 ## 새 버전 내기

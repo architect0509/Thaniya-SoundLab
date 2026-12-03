@@ -6400,7 +6400,7 @@ $('zoomOut').onclick = () => setZoom(STEP_W / 1.25, ROW_H);
   $('smKeyB').onclick = () => { $('smQ').value = ''; M.classList.remove('searching'); showPg('keys'); };
   $('smTutPc').onclick = () => tut('pc');
   $('smTutMob').onclick = () => tut('mob');
-  $('spBaby').onclick = () => { close(); if (mode !== 'idle') stop(); location.href = './baby/index.html'; };   // 응애모드 (곡은 자동 저장돼 있어요)
+  $('spBaby').onclick = () => { close(); if (mode !== 'idle') stop(); location.href = './baby/index.html'; };   // 쉬운모드 (곡은 자동 저장돼 있어요)
   $('spGrid').onchange = e => { const g = $('grid'); g.value = e.target.value; g.dispatchEvent(new Event('change', { bubbles: true })); e.target.blur(); };
   $('spMetro').onclick = () => { $('metroBtn').click(); sync(); };
   $('spCount').onclick = () => { $('countBtn').click(); sync(); };
@@ -7095,13 +7095,13 @@ scoreM.innerHTML = `<div class="scCard" role="dialog" aria-label="악보 만들�
       <div class="scSec">1. 악보 종류</div>
       <div class="scModes"><button class="scMode" data-m="multi" type="button">다중 악기 악보</button><button class="scMode" data-m="piano" type="button">피아노 악보</button></div>
       <div class="scSec">2. 트랙 <span class="scAll"><button type="button" id="scAllOn">모두 넣기</button><button type="button" id="scAllOff">모두 빼기</button></span></div>
-      <div class="scHint">체크 = 악보에 넣기 · 🔊 = 미리 듣기 켜고 끄기 · S = 이 트랙만 듣기</div>
+      <div class="scHint">체크 = 악보에 넣기 · 스피커 = 미리 듣기 켜고 끄기 · S = 이 트랙만 듣기</div>
       <div class="scTrList" id="scTracks"></div>
       <div class="scNote" id="scNote"></div>
     </div>
     <div class="scView" id="scView"></div>
   </div>
-  <div class="scFoot"><span class="scCnt" id="scCnt"></span><span style="flex:1"></span><button class="btn scPlayB" id="scPlay" type="button" title="🔊 켜진 트랙만 들어 보기 (Space)"></button><button class="btn" id="scCancel" type="button">닫기</button><button class="btn primary" id="scPdf" type="button">PDF로 만들기</button></div>
+  <div class="scFoot"><span class="scCnt" id="scCnt"></span><span style="flex:1"></span><button class="btn scPlayB" id="scPlay" type="button" title="스피커가 켜진 트랙만 들어 보기 (Space)"></button><button class="btn" id="scCancel" type="button">닫기</button><button class="btn primary" id="scPdf" type="button">PDF로 만들기</button></div>
 </div>`;
 document.body.appendChild(scoreM);
 function scRender() {
@@ -7180,7 +7180,7 @@ function scPlay() {
   const tracks = S.tracks.filter(t => !isDrumTrack(t) && !SC.off.has(t.id) && S.notes.some(n => n.t === t.id));
   const list = S.notes.filter(n => tracks.some(t => t.id === n.t));
   if (!list.length) return toast('들을 노트가 없어요');
-  if (!tracks.some(t => scAudible(t.id))) return toast('🔊가 모두 꺼져 있어요 — 들을 트랙을 켜 주세요');
+  if (!tracks.some(t => scAudible(t.id))) return toast('스피커가 모두 꺼져 있어요 — 들을 트랙을 켜 주세요');
   AC(); if (mode !== 'idle') stop();
   prepVocals(list, 0); buildGlides(list, 0);
   const ss = stepSec(), t0 = ac.currentTime + 0.12, q = list.slice().sort((a, b) => a.s - b.s);
@@ -9036,7 +9036,7 @@ async function exportStems() {
     { target: '#center', title: '이어 부르기 (한 음처럼 잇기)', body: '노트 여러 개를 선택하고 <kbd>Ctrl</kbd>+L — 음마다 새로 치지 않고 <b>한 음처럼 미끄러지듯</b> 이어져요(노트 사이에 흰 곡선 표시). 빈틈이 있으면 앞 노트가 늘어나서 붙어요.<br>보컬 트랙은 가사를 비워 두면 앞 글자를 끌어서 불러요. 다시 <kbd>Ctrl</kbd>+L = 풀기' },
     { art: 'bundle', title: '따로 내보내기 · 묶음으로 내보내기', body: '<ul><li><b>따로</b> (<kbd>Ctrl</kbd>+<kbd>Enter</kbd>) — 노트를 낱개로 넣어요. 하나씩 자유롭게 편집.</li><li><b>묶음</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd>) — 스텝 하나가 <b>점선 상자</b> 한 덩어리로 들어가요. 아무 노트나 클릭하면 <b>통째로 선택</b> → 끌어서 옮기기, <kbd>Ctrl</kbd>+C / X / V, <kbd>Delete</kbd>가 한 번에 돼요.</li><li><kbd>Ctrl</kbd>+B 선택한 노트 묶기 · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+B 묶음 풀기</li></ul>' },
     { target: '#midiBtn', title: '저장과 내보내기', body: '작업은 <b>자동 저장</b>돼요. 이 버튼으로 <b>악보(PDF)</b> · <b>피아노 롤 영상(MP4)</b> · MP3 · MIDI · 프로젝트(.json)로 내보내고, 왼쪽 위 로고(<kbd>Ctrl</kbd>+O)로 마이페이지에서 곡을 관리해요.' },
-    { target: '#setBtn', title: '다 됐어요!', body: '<b>톱니(설정)</b> 버튼 안에서 <b>튜토리얼</b>을 다시 보고, <b>단축키</b>를 확인하거나 원하는 키로 바꿀 수 있어요. 즐겁게 만들어 보세요 🎵' }
+    { target: '#setBtn', title: '다 됐어요!', body: '<b>톱니(설정)</b> 버튼 안에서 <b>튜토리얼</b>을 다시 보고, <b>단축키</b>를 확인하거나 원하는 키로 바꿀 수 있어요. 즐겁게 만들어 보세요' }
   ];
   const MOB = [
     { title: 'Thaniya-SoundLab에 오신 걸 환영해요', body: '허밍·노래를 녹음해서 <b>노트로 바꾸고</b>, 다듬고, 반주를 얹어 곡을 만드는 작업실이에요.<br>이 튜토리얼은 <b>모바일 (터치)</b> 기준이에요. 아래 <b>다음</b> 버튼으로 넘겨 주세요.' },
@@ -9053,7 +9053,7 @@ async function exportStems() {
     { target: '#moreBtn', title: '더보기 → 스텝 입력', body: '「더보기 → 만들기 → <b>스텝 입력</b>」을 열면 화면 아래 <b>터치 건반</b>이 나와요. 여러 손가락 = 화음, 손을 떼면 바로 보드에 들어가요(「바로 입력」). ◀ ▶ 로 입력 위치를 옮겨요.<br>보드의 <b>빈 칸을 톡</b> = 노트 칠하기 · <b>칠한 노트를 다시 톡</b> = 지우기 · 노트를 끌면 옮기기' },
     { art: 'steps', title: '스텝 여러 개 관리하기', body: '스텝 입력을 열면 먼저 <b>새로 만들지, 이어서 만들지</b> 고르는 창이 떠요. 입력 중에는 위쪽 <b>스텝 이름 버튼</b>을 누르면 <b>스텝 관리 창</b>(그리드)이 열려요.<ul><li>맨 앞 <b>「새 스텝 추가」</b> 카드로 추가</li><li>카드를 톡 = 그 스텝 편집 · <b>꾹 누른 뒤 끌기</b> = 순서 바꾸기</li><li>카드 아래 버튼: ▶ 미리 듣기 · 이름 · 복제 · 삭제</li><li><b>체크</b>한 스텝들이 그 순서대로 내보내져요</li></ul>' },
     { art: 'bundle', artArg: true, title: '따로 · 묶음으로 내보내기', body: '아래 <b>따로</b> / <b>묶음</b> 버튼을 누르면 편집 화면이 보이고, <b>눈금자를 끌어 ▼ 위치를 고른 뒤 「여기에 넣기」</b>.<ul><li><b>따로</b> = 낱개 노트로</li><li><b>묶음</b> = 점선 상자 한 덩어리로. 아무 노트나 <b>톡 → 통째로 선택</b>되고, 편집 메뉴의 복사 · 잘라내기 · 붙여넣기 · 삭제가 한 번에 돼요.</li></ul>' },
-    { target: '#moreBtn', title: '다 됐어요!', body: '「더보기 → 파일 · 기타 → <b>튜토리얼</b>」에서 언제든 다시 볼 수 있어요. 즐겁게 만들어 보세요 🎵' }
+    { target: '#moreBtn', title: '다 됐어요!', body: '「더보기 → 파일 · 기타 → <b>튜토리얼</b>」에서 언제든 다시 볼 수 있어요. 즐겁게 만들어 보세요' }
   ];
   box.innerHTML = '<div class="tutDim"></div><div class="tutHole"></div><div class="tutCard"></div>';
   const hole = box.querySelector('.tutHole'), card = box.querySelector('.tutCard');

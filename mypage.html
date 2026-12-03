@@ -16,7 +16,7 @@
 <script src="./install/install.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>마이페이지 — Thaniya-SoundLab</title>
-<link rel="stylesheet" href="css/app.css?v=20261126u">
+<link rel="stylesheet" href="css/app.css?v=20261203a">
 </head>
 <body data-page="mypage" class="mpOnly">
 
@@ -33,6 +33,7 @@
       <div class="avatar" data-icon="logo" data-logo></div>
       <div><div class="mpTitle">마이페이지</div><div class="mpSub" id="mpSub"></div></div>
       <span style="flex:1"></span>
+      <a class="btn" id="mpScan" href="./scan.html" style="text-decoration:none" title="종이 악보 사진 · 스캔 이미지를 MIDI로 바꿔요" aria-label="악보 스캔"><span data-icon="scan"></span><span class="lbl">악보 스캔</span></a>
       <button class="btn" id="mpImport" title="MIDI(.mid) · 프로젝트(.json) 파일 불러오기" aria-label="MIDI · 프로젝트 파일 불러오기"><span data-icon="upload"></span><span class="lbl">불러오기 (MIDI · 프로젝트)</span></button>
       <button class="btn" id="mpBackup" title="모든 곡을 파일 하나로 백업 (다른 기기로 옮기기 · 보관) — 되살릴 때는 「불러오기」" aria-label="전체 백업"><span data-icon="download"></span><span class="lbl">전체 백업</span></button>
       <button class="btn primary" id="mpNew" title="새 곡 만들기" aria-label="새 곡 만들기"><span data-icon="plus"></span><span class="lbl">새 곡 만들기</span></button>
@@ -62,7 +63,7 @@
 <script>
 /* 스크립트 로더: app.js 든 app.js.txt 든 있는 이름으로 불러오고, 서버가 .txt 를 text/plain(+nosniff)으로 막아도 내용을 읽어서 직접 실행함 */
 (function () {
-  var V = '?v=20261126u', list = [['js/store.js', 'js/store.js.txt'], ['js/fullscreen.js', 'js/fullscreen.js.txt'], ['js/mypage.js', 'js/mypage.js.txt'], ['js/guide.js', 'js/guide.js.txt']];
+  var V = '?v=20261203a', list = [['js/store.js', 'js/store.js.txt'], ['js/fullscreen.js', 'js/fullscreen.js.txt'], ['js/mypage.js', 'js/mypage.js.txt'], ['js/guide.js', 'js/guide.js.txt']];
   function run(t, src) { var s = document.createElement('script'); s.text = t + '\n//# sourceURL=' + src; document.body.appendChild(s); }
   function one(names, ok, bad) {
     if (!names.length) return bad();

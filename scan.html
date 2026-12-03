@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="./js/loader.js"></script>
+<link rel="icon" href="./Asset/icon.png" type="image/png">
+<link rel="manifest" href="./install/manifest.webmanifest">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>악보 스캔 → MIDI — Thaniya-SoundLab</title>
+<style>
+:root{
+  --bg:#0d0e10; --panel:#141518; --panel2:#1b1d22; --card:#17181c; --line:#23252b; --line2:#2e3138;
+  --text:#e4e7ec; --muted:#8b909a; --accent:#f2c230; --accentDim:rgba(242,194,48,.12); --accentLine:rgba(242,194,48,.45);
+  --rh:#f2c230; --lh:#5fa8ff; --bad:#ff5a5a; --rest:#b48cff;
+  --font:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+body{display:grid;grid-template-rows:52px 1fr;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer;font-weight:700;font-size:13px;white-space:nowrap;text-decoration:none;color:var(--text)}
+.btn:hover{border-color:#3d414a;background:#21242a}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1a1500}
+.btn.primary:hover{background:#ffd24a}
+.btn.sm{height:28px;padding:0 9px;font-size:12px;border-radius:8px}
+.btn.on{background:var(--accentDim);border-color:var(--accentLine);color:var(--accent)}
+.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+
+/* 위쪽 */
+.top{display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line);background:#0b0c0e}
+.brand{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-weight:800;font-size:14px}
+.brand img{width:26px;height:26px;border-radius:7px}
+.top h1{margin:0;font-size:14px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:8px}
+.top h1 b{color:var(--text)}
+.top .sp{flex:1}
+.tag{font:700 10px ui-monospace,monospace;letter-spacing:.08em;padding:2px 7px;border-radius:99px;background:var(--accentDim);color:var(--accent);border:1px solid var(--accentLine)}
+
+/* 가운데 */
+.main{display:grid;grid-template-columns:1fr 340px;min-height:0}
+.stageWrap{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column}
+.viewBar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.viewBar .grp{display:flex;align-items:center;gap:3px;padding:3px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+.viewBar .grp .btn{height:28px;border:0;background:transparent;padding:0 9px}
+.viewBar .grp .btn.on{background:var(--accentDim);color:var(--accent)}
+.viewBar .zoomTx{min-width:44px;text-align:center;color:var(--muted);font:12px ui-monospace,monospace}
+.legend{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px;margin-left:auto}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.stage{flex:1;min-height:0;overflow:auto;background:#08090a;position:relative}
+.pages{display:flex;flex-direction:column;align-items:center;gap:34px;padding:34px 18px 24px}
+.page{position:relative;background:#fff;box-shadow:0 0 0 1px #000,0 10px 30px rgba(0,0,0,.5);border-radius:3px}
+.page canvas{display:block}
+.page canvas.ov{position:absolute;left:0;top:0;cursor:pointer;touch-action:none}
+.page.add canvas.ov{cursor:crosshair}
+.pgNo{position:absolute;left:-2px;top:-24px;color:var(--muted);font-size:12px;font-weight:700}
+
+/* 처음 화면 */
+.drop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px}
+.dropBox{width:min(620px,100%);border:2px dashed var(--line2);border-radius:20px;padding:34px 28px;text-align:center;background:var(--panel)}
+.drop.over .dropBox{border-color:var(--accent);background:#1a1810}
+.dropIc{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;background:var(--accentDim);color:var(--accent)}
+.dropIc svg.i{width:34px;height:34px;stroke-width:1.6}
+.dropBox h2{margin:0 0 6px;font-size:20px}
+.dropBox p{margin:0;color:var(--muted)}
+.dropActs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+.tips{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--panel2);text-align:left;color:var(--muted);font-size:12.5px;list-style:none;display:grid;gap:6px}
+.tips li{display:flex;gap:8px}
+.tips li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:7px}
+.tips b{color:var(--text)}
+
+/* 진행 */
+.busy{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(8,9,10,.72)}
+.busy.show{display:flex}
+.busyBox{width:min(340px,86vw);padding:20px;border-radius:14px;background:var(--panel);border:1px solid var(--line2);text-align:center}
+.busyBox b{display:block;margin-bottom:10px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.busyBox small{display:block;margin-top:8px;color:var(--muted)}
+
+/* 오른쪽 */
+.side{border-left:1px solid var(--line);background:var(--panel);overflow:auto;min-height:0}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.sec h3{margin:0 0 10px;font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:6px}
+.row{display:flex;align-items:center;gap:8px;margin:8px 0}
+.row label{flex:0 0 74px;color:var(--muted);font-size:12.5px}
+.row select,.row input{flex:1;min-width:0;height:32px;border-radius:8px;border:1px solid var(--line2);background:#0f1013;padding:0 8px}
+.row select:focus,.row input:focus{outline:none;border-color:var(--accentLine)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumb{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line2);background:#fff;aspect-ratio:3/4;cursor:pointer}
+.thumb canvas{width:100%;height:100%;object-fit:contain;display:block}
+.thumb span{position:absolute;left:4px;bottom:4px;font:700 11px var(--font);background:rgba(0,0,0,.7);color:#fff;border-radius:6px;padding:1px 6px}
+.thumb button{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:6px;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.thumb button svg.i{width:13px;height:13px}
+.thumb.add{display:grid;place-items:center;background:var(--panel2);color:var(--muted);border-style:dashed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:11.5px;color:var(--muted)}
+.stat.bad b{color:var(--bad)}
+.badList{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.badList button{height:24px;padding:0 8px;border-radius:7px;border:1px solid rgba(255,90,90,.4);background:rgba(255,90,90,.1);color:#ffb3b3;cursor:pointer;font-size:12px;font-weight:700}
+.note{color:var(--muted);font-size:12px;margin:8px 0 0}
+.seg{display:flex;gap:3px;padding:3px;background:#0f1013;border:1px solid var(--line2);border-radius:9px}
+.seg button{flex:1;height:28px;border:0;border-radius:7px;background:transparent;cursor:pointer;font-weight:700;font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;padding:0 4px}
+.seg button.on{background:var(--accentDim);color:var(--accent)}
+.sel{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.sel .nm{font-size:16px;font-weight:800}
+.sel .sub{color:var(--muted);font-size:12px;margin-top:2px}
+.sel .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
+.sel .acts .btn{padding:0;height:32px}
+.empty{color:var(--muted);font-size:12.5px;padding:6px 0}
+.kbd{font:11px ui-monospace,monospace;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--muted)}
+.save .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.save .acts .btn{height:38px}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#24262c;border:1px solid var(--line2);color:var(--text);padding:10px 16px;border-radius:12px;font-weight:600;transition:.25s;z-index:50;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  body{overflow:auto;height:auto;min-height:100%;display:block}
+  .top{position:sticky;top:0;z-index:10;height:52px}
+  .top h1 span{display:none}
+  .main{display:block}
+  .stageWrap{height:62vh}
+  .side{border-left:0;border-top:1px solid var(--line)}
+  .legend{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./index.html" title="홈으로"><img src="./Asset/icon.png" alt=""><span>Thaniya-SoundLab</span></a>
+  <h1><span>/</span><b>악보 스캔 → MIDI</b><span class="tag">BETA</span></h1>
+  <span class="sp"></span>
+  <a class="btn" href="./mypage.html"><span data-ic="folder"></span><span class="hideS">마이페이지</span></a>
+</header>
+
+<div class="main">
+  <section class="stageWrap">
+    <div class="viewBar" id="viewBar" hidden>
+      <div class="grp" id="toolSeg" role="group" aria-label="도구">
+        <button class="btn on" data-tool="sel" title="음표를 눌러 고르고 고쳐요 (V)"><span data-ic="cursor"></span>고르기</button>
+        <button class="btn" data-tool="note" title="오선 위를 눌러 음표를 넣어요 (N)"><span data-ic="plus"></span>음표 넣기</button>
+        <button class="btn" data-tool="rest" title="오선 위를 눌러 쉼표를 넣어요 (R)"><span data-ic="rest"></span>쉼표 넣기</button>
+      </div>
+      <div class="grp">
+        <button class="btn" id="zOut" title="작게" aria-label="작게"><span data-ic="minus"></span></button>
+        <span class="zoomTx" id="zTx">100%</span>
+        <button class="btn" id="zIn" title="크게" aria-label="크게"><span data-ic="plus"></span></button>
+        <button class="btn" id="zFit" title="폭에 맞추기">맞춤</button>
+      </div>
+      <button class="btn" id="undoBtn" title="되돌리기 (Ctrl+Z)"><span data-ic="undo"></span>되돌리기</button>
+      <div class="legend"><span><i style="background:var(--rh)"></i>오른손</span><span><i style="background:var(--lh)"></i>왼손</span><span><i style="background:var(--rest);border-radius:2px"></i>쉼표</span><span><i style="background:transparent;border:2px solid var(--bad);border-radius:2px"></i>박이 안 맞는 마디</span></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="pages" id="pages"></div>
+      <div class="drop" id="drop">
+        <div class="dropBox">
+          <div class="dropIc"><span data-ic="scan"></span></div>
+          <h2>피아노 악보를 MIDI로</h2>
+          <p>악보 사진이나 스캔 이미지를 끌어다 놓거나, 아래 버튼으로 골라 주세요.<br>여러 장이면 순서대로 한 곡이 돼요.</p>
+          <div class="dropActs">
+            <button class="btn primary" id="pickBtn"><span data-ic="image"></span>이미지 고르기</button>
+            <button class="btn" id="camBtn"><span data-ic="camera"></span>카메라로 찍기</button>
+          </div>
+          <p style="font-size:12px">이미지를 복사한 뒤 <span class="kbd">Ctrl</span>+<span class="kbd">V</span> 로 붙여 넣어도 돼요 · JPG · PNG · WEBP</p>
+          <ul class="tips">
+            <li><span><b>인쇄된 악보</b>를 읽어요. 손으로 쓴 악보는 잘 안 돼요.</span></li>
+            <li><span>사진은 <b>밝은 곳에서 위에서 똑바로</b>, 한 페이지가 화면에 꽉 차게 찍어 주세요. 조금 기운 건 알아서 바로잡아요.</span></li>
+            <li><span>PDF 악보는 페이지를 이미지로 저장하거나 화면을 캡처해서 넣어 주세요.</span></li>
+            <li><span>다 읽은 뒤 화면에서 <b>틀린 음을 바로 고칠 수 있어요</b>. 박이 안 맞는 마디는 빨간 테두리로 알려 줘요.</span></li>
+            <li><span>이미지는 이 기기 안에서만 처리돼요. 어디에도 올라가지 않아요.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="busy" id="busy"><div class="busyBox"><b id="busyTx">악보 읽는 중</b><div class="bar"><i id="busyBar"></i></div><small id="busySub"></small></div></div>
+    </div>
+  </section>
+
+  <aside class="side" id="side">
+    <div class="sec">
+      <h3>악보 페이지</h3>
+      <div class="thumbs" id="thumbs"><button class="thumb add" id="addPg" title="페이지 더하기"><span data-ic="plus"></span></button></div>
+    </div>
+    <div class="sec">
+      <h3>읽는 방법</h3>
+      <div class="row"><label for="oLayout">악보 모양</label><select id="oLayout"><option value="auto">자동으로 알아보기</option><option value="piano">피아노 (2단 큰보표)</option><option value="single">한 줄 (멜로디)</option></select></div>
+      <div class="row"><label for="oKey">조표</label><select id="oKey"></select></div>
+      <div class="row"><label for="oBeats">박자</label><select id="oBeats"><option value="auto">자동</option><option value="2">2/4</option><option value="3">3/4</option><option value="4">4/4</option><option value="6/8">6/8</option><option value="2/2">2/2</option></select></div>
+      <div class="row"><label for="oBpm">빠르기</label><input type="number" id="oBpm" min="30" max="260" value="100"></div>
+      <p class="note" id="optNote">조표 · 박자를 바꾸면 바로 다시 계산해요. 악보 모양을 바꾸면 다시 읽어요.</p>
+    </div>
+    <div class="sec" id="resSec" hidden>
+      <h3>읽은 결과</h3>
+      <div class="stats">
+        <div class="stat"><b id="sMeas">0</b><span>마디</span></div>
+        <div class="stat"><b id="sNotes">0</b><span>음표</span></div>
+        <div class="stat" id="sBadBox"><b id="sBad">0</b><span>확인할 마디</span></div>
+      </div>
+      <div class="badList" id="badList"></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="playBtn" style="flex:1"><span data-ic="play" id="playIc"></span><span id="playTx">처음부터 듣기</span></button></div>
+      <p class="note" id="resNote"></p>
+    </div>
+    <div class="sec" id="editSec" hidden>
+      <h3>고치기</h3>
+      <div class="row" style="margin-top:0"><label>넣을 길이</label></div>
+      <div class="seg" id="lenSeg">
+        <button data-d="4" title="온음표 (1)">온</button><button data-d="2" title="2분음표 (2)">2분</button><button data-d="1" class="on" title="4분음표 (3)">4분</button><button data-d="0.5" title="8분음표 (4)">8분</button><button data-d="0.25" title="16분음표 (5)">16분</button><button data-dot title="점 (.)">점</button>
+      </div>
+      <div id="selBox"><p class="empty">음표나 쉼표를 누르면 여기서 고칠 수 있어요. 「음표 넣기」로 빠진 음을 넣어요.</p></div>
+      <p class="note"><span class="kbd">↑</span><span class="kbd">↓</span> 음 높이 · <span class="kbd">1</span>~<span class="kbd">5</span> 길이 · <span class="kbd">.</span> 점 · <span class="kbd">Del</span> 지우기 · <span class="kbd">Space</span> 듣기</p>
+    </div>
+    <div class="sec save" id="saveSec" hidden>
+      <h3>저장</h3>
+      <div class="row"><label for="oName">곡 이름</label><input id="oName" maxlength="40" placeholder="악보 스캔"></div>
+      <div class="acts">
+        <button class="btn" id="midiBtn"><span data-ic="download"></span>MIDI 저장</button>
+        <button class="btn primary" id="studioBtn"><span data-ic="open"></span>스튜디오에서 열기</button>
+      </div>
+      <p class="note">스튜디오에서 열면 마이페이지 곡 목록에 새 곡으로 들어가요. 오른손 · 왼손이 따로 트랙이 돼요.</p>
+    </div>
+  </aside>
+</div>
+
+<input type="file" id="fileIn" accept="image/*" multiple hidden>
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+<div id="toast"></div>
+
+<script src="./js/score-scan-engine.js?v=20261203a"></script>
+<script src="./js/score-scan.js?v=20261203a"></script>
+</body>
+</html>

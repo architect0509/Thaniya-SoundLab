@@ -3090,7 +3090,7 @@ body.rangePick #palette{visibility:hidden!important}
 #gdM .gm-daw.show .ln:nth-child(3) s{transition-delay:.15s}
 #gdM .gm-daw.show .ln:nth-child(4) s{transition-delay:.3s}
 
-/* ── 마이페이지: 새 곡 모드 고르기 (스튜디오 / 응애모드) ── */
+/* ── 마이페이지: 새 곡 모드 고르기 (스튜디오 / 쉬운모드) ── */
 .mpModeM{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .mpModeM.show{display:flex;animation:mpModeIn .18s ease}
 @keyframes mpModeIn{from{opacity:0}to{opacity:1}}
@@ -3103,7 +3103,7 @@ body.rangePick #palette{visibility:hidden!important}
 .mpModeCard:hover,.mpModeCard:focus-visible{border-color:var(--accent,#f2c230);background:#1c1e23;outline:none;transform:translateY(-1px)}
 .mpModeCard .mmIc{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(242,194,48,.12);color:var(--accent,#f2c230)}
 .mpModeCard .mmIc .i{width:24px;height:24px}
-.mpModeCard.baby .mmIc{background:linear-gradient(135deg,#ff9ec4,#ffd36e 55%,#8fe3ff)}
+.mpModeCard.baby .mmIc{background:linear-gradient(135deg,#ff6fa5,#ff9500);color:#fff}
 .mpModeCard .mmTx{display:flex;flex-direction:column;gap:3px;min-width:0}
 .mpModeCard .mmTx b{font-size:15px}
 .mpModeCard .mmTx em{font-style:normal;font-size:11px;font-weight:700;margin-left:6px;padding:2px 7px;border-radius:99px;background:#ff6fa5;color:#fff;vertical-align:2px}

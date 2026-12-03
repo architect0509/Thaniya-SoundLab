@@ -46,6 +46,7 @@ const ICON = {
   rename: '<path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  scan: '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M7 9h10M7 11.5h10M7 14h10"/><circle cx="10" cy="14" r="1.4" fill="currentColor"/><path d="M11.4 14V9.5"/>',
   upload: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="10" cy="16" r="1.6"/><path d="M11.6 16v-5l3 1"/>',
   magnet: '<path d="M6 3.5v8a6 6 0 0 0 12 0v-8"/><path d="M6 7.5h4M14 7.5h4"/><path d="M10 3.5v8a2 2 0 0 0 4 0v-8"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>',
@@ -713,7 +714,7 @@ document.querySelectorAll('[data-logo]').forEach(box => {
 });
 document.querySelectorAll('button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
 $('mpBack').onclick = () => openProject(LIB.cur);
-// 새 곡 만들기: 스튜디오(모든 기능) / 응애모드(칸을 톡톡 — 아주 쉬운 모드) 고르기
+// 새 곡 만들기: 스튜디오(모든 기능) / 쉬운모드(칸을 톡톡 — 아주 쉬운 모드) 고르기
 function chooseNew() {
   let m = $('mpModeM');
   if (!m) {
@@ -725,10 +726,10 @@ function chooseNew() {
         <span class="mmTx"><b>스튜디오</b><small>피아노 롤 · 허밍 녹음 · 반주/비트 · 믹서까지 모든 기능</small></span>
       </button>
       <button type="button" class="mpModeCard baby" data-m="baby">
-        <span class="mmIc">🍼</span>
-        <span class="mmTx"><b>응애모드 <em>쉬움</em></b><small>칸을 톡톡 누르면 노래가 돼요 · 가볍고 어린이도 바로 쓸 수 있어요</small></span>
+        <span class="mmIc"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="mmTx"><b>쉬운모드 <em>쉬움</em></b><small>칸을 톡톡 누르면 노래가 돼요 · 가볍고 어린이도 바로 쓸 수 있어요</small></span>
       </button>
-      <p class="mpModeFt">응애모드는 편집 화면 설정에서도 바꿀 수 있어요</p>
+      <p class="mpModeFt">쉬운모드는 편집 화면 설정에서도 바꿀 수 있어요</p>
     </div>`;
     document.body.appendChild(m);
     const close = () => m.classList.remove('show');
@@ -780,4 +781,22 @@ document.addEventListener('keydown', e => {
 window.addEventListener('storage', e => { if (e.key === LIB_KEY) { reloadLib(); renderMyPage(); } });
 window.addEventListener('pageshow', e => { if (e.persisted) { reloadLib(); renderMyPage(); } });
 renderMyPage();
+// 악보 스캔(scan.html)에서 「스튜디오에서 열기」로 넘어왔을 때: 받은 MIDI를 새 곡으로 넣고 바로 열기
+(async () => {
+  // 처음 방문이면 편집 화면을 한 번 거쳐 오면서 주소의 ?scan 이 빠질 수 있어서, 넘겨받은 데이터가 있으면 그것만 봐요
+  const q = new URLSearchParams(location.search); if (q.has('scan')) history.replaceState(null, '', location.pathname);
+  let pend = null; try { pend = JSON.parse(localStorage.getItem('tsl-scan-pending') || 'null'); } catch (e) {}
+  if (!pend) return;
+  try { localStorage.removeItem('tsl-scan-pending'); } catch (e) {}
+  if (!pend || !pend.b64 || Date.now() - (pend.t || 0) > 10 * 60 * 1000) return;
+  try {
+    const bin = atob(pend.b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    const P = midiToProject(parseMidi(u.buffer));
+    const id = addProject(P, pend.name || '악보 스캔');
+    if (!id) { toast('저장 공간이 꽉 찼어요 — 안 쓰는 곡을 지우고 다시 해 주세요'); return; }
+    renderMyPage();
+    toast(`'${pend.name || '악보 스캔'}' 곡을 만들었어요 · 편집 화면을 여는 중`);
+    setTimeout(() => openProject(id), 600);
+  } catch (e) { toast('악보 스캔 결과를 열지 못했어요: ' + e.message); }
+})();
 })();

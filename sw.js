@@ -4,7 +4,7 @@
  * - VERSION 은 install/update/release.js 가 새 버전을 낼 때 자동으로 바꿔요
  * - 새 버전 알림은 install/update/ 의 Update Notifier 가 version.json 을 보고 띄워요
  */
-const VERSION = 'v1.3.1-202611260746';
+const VERSION = 'v1.4.0-202612030413';
 const CACHE = 'tsl-' + VERSION;
 const FONT_CACHE = 'tsl-fonts';
 
@@ -23,6 +23,9 @@ const CORE = [
   './js/thaniya-intro.js',
   './js/lame.min.js',
   './js/loader.js',
+  './scan.html',
+  './js/score-scan-engine.js',
+  './js/score-scan.js',
   './baby/index.html',
   './baby/manifest.webmanifest',
   './Asset/icon.png',
